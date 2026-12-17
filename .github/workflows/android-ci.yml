@@ -144,10 +144,10 @@ jobs:
           if [ -n "$KEYSTORE_BASE64" ] && [ -n "$STORE_PASSWORD" ] && [ -n "$KEY_PASSWORD" ]; then
             echo "$KEYSTORE_BASE64" | base64 -d > "${{ runner.temp }}/upload-key.jks"
             export KEYSTORE_PATH="${{ runner.temp }}/upload-key.jks"
-            echo "SIGNING_MODE=production" >> "$GITHUB_ENV"
+            SIGNING_MODE="production"
           else
-            export STORE_PASSWORD="ci_ephemeral_store_pass"
-            export KEY_PASSWORD="ci_ephemeral_key_pass"
+            export STORE_PASSWORD="ci_ephemeral_pass"
+            export KEY_PASSWORD="ci_ephemeral_pass"
             export KEYSTORE_PATH="${{ runner.temp }}/ephemeral-upload-key.jks"
             keytool -genkeypair -v \
               -keystore "$KEYSTORE_PATH" \
@@ -159,8 +159,9 @@ jobs:
               -storepass "$STORE_PASSWORD" \
               -keypass "$KEY_PASSWORD" \
               -dname "CN=ModForge CI, O=ModForge, C=US"
-            echo "SIGNING_MODE=ephemeral" >> "$GITHUB_ENV"
+            SIGNING_MODE="ephemeral"
           fi
+          echo "SIGNING_MODE=$SIGNING_MODE" >> "$GITHUB_ENV"
 
           ./gradlew :app:bundleRelease :app:assembleRelease --stacktrace
           rm -f "$KEYSTORE_PATH"
