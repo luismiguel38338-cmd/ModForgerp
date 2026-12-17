@@ -285,10 +285,9 @@ object AxmlParser {
                     val aData = tailBuf.getInt(aOff + 16)
                     val aName = strings.getOrNull(aNameIdx)
 
-                    if (tagName == "manifest" && aName == "package" && aRawIdx >= 0) {
-                        pkgStrIdx = aRawIdx
+                    if (tagName == "manifest" && aName == "package") {
+                        pkgStrIdx = if (aRawIdx >= 0) aRawIdx else if (aType == TYPE_STRING) aData else -1
                     } else if (tagName == "manifest" && aName == "versionName") {
-                        if (aRawIdx >= 0) pkgStrIdx // noop
                         verStrIdx = if (aRawIdx >= 0) aRawIdx else if (aType == TYPE_STRING) aData else -1
                     } else if (tagName == "application" && aName == "label") {
                         labelAttrOffsetInTail = aOff

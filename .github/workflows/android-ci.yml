@@ -59,14 +59,14 @@ jobs:
             base64 -d debug.keystore.base64 > debug.keystore
           fi
 
+      - name: Build Debug APK
+        run: ./gradlew :app:assembleDebug --stacktrace
+
       - name: Run Unit & Robolectric Tests
         run: ./gradlew :app:testDebugUnitTest --stacktrace
 
       - name: Run Android Lint
         run: ./gradlew :app:lintDebug --stacktrace
-
-      - name: Build Debug APK
-        run: ./gradlew :app:assembleDebug --stacktrace
 
       - name: Verify APK v2 Signature
         run: |
